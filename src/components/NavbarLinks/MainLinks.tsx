@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React from 'react';
 import {
   HomeBolt,
   BoxSeam,
@@ -11,7 +11,6 @@ import {
 } from "tabler-icons-react";
 import { ThemeIcon, UnstyledButton, Group, Text } from "@mantine/core";
 import Link from "next/link";
-import { AuthContext } from '../../contexts/AuthContext'; // Adjust the path as necessary
 
 const data = [
   { icon: <HomeBolt size="1rem" />, color: "blue", label: "Home", to: "/home" },
@@ -33,6 +32,10 @@ const data = [
     label: "Energy Monitoring",
     to: "/energy-monitoring",
   },
+  { icon: <BellRinging size="1rem" />,
+    color: "red",
+    label: "Alerts",
+    to: "/der-alerts" },
   {
     icon: <Bolt size="1rem" />,
     color: "orange",
@@ -55,13 +58,13 @@ const data = [
     icon: <Bolt size="1rem" />,
     color: "grape",
     label: "Vulnerability Scan",
-    to: "/penetration-testing"
+    to: "/vulnerability-scan"
   },
-  { 
-    icon: <Settings size="1rem" />, 
-    color: 'lime', 
-    label: 'Settings', 
-    to: "/settings" 
+  {
+    icon: <Settings size="1rem" />,
+    color: 'lime',
+    label: 'Settings',
+    to: "/settings"
   },
 ];
 
@@ -104,15 +107,7 @@ function RenderMainLink({ icon, color, label, to }: MainLinkProps) {
 }
 
 export function MainLinks() {
-  const { userRoles } = useContext(AuthContext);
-  //console.log("user roles",userRoles);
-
-  const links = data.filter(link => {
-    // If 'roles' is not defined, show the link to everyone
-    if (!link["roles"]) return true;
-    // Otherwise, show the link only if the user has one of the required roles
-    return link["roles"].some(role => userRoles.includes(role));
-  }).map((link) => (
+  const links = data.map((link) => (
     <RenderMainLink {...link} key={link.label} />
   ));
 
